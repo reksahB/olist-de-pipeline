@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project secrets and local files
+*.p8
+*.pem
+profiles.yml
+data/
+dbt_packages/
+logs/
