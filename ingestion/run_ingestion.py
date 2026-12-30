@@ -3,6 +3,7 @@ run_ingestion.py - the boss. Run this one file.
 Reads config/sources.yml, asks validate.py to check all 9 files,
 then asks upload.py to send them to S3.
 """
+import sys
 from pathlib import Path
 import yaml
 from validate import validate_all
@@ -26,3 +27,5 @@ if ok:
     print("Done: all files uploaded")
 else:
     print("Some files failed, fix before uploading")
+    # Tell the computer this run failed (0 = success, 1 = failure)
+    sys.exit(1)
