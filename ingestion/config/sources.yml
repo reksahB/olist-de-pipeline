@@ -1,0 +1,14 @@
+bucket: olist-raw-bhasker-2026
+aws_profile: default
+kaggle_dataset: olistbr/brazilian-ecommerce
+download_dir: ../data/olist
+sources:
+  - {name: orders,       file: olist_orders_dataset.csv,         required_columns: [order_id, customer_id, order_status, order_purchase_timestamp]}
+  - {name: order_items,  file: olist_order_items_dataset.csv,    required_columns: [order_id, order_item_id, product_id, seller_id, price]}
+  - {name: payments,     file: olist_order_payments_dataset.csv, required_columns: [order_id, payment_type, payment_value]}
+  - {name: reviews,      file: olist_order_reviews_dataset.csv,  required_columns: [review_id, order_id, review_score]}
+  - {name: customers,    file: olist_customers_dataset.csv,      required_columns: [customer_id, customer_unique_id, customer_zip_code_prefix]}
+  - {name: sellers,      file: olist_sellers_dataset.csv,        required_columns: [seller_id, seller_zip_code_prefix]}
+  - {name: products,     file: olist_products_dataset.csv,       required_columns: [product_id, product_category_name]}
+  - {name: geolocation,  file: olist_geolocation_dataset.csv,    required_columns: [geolocation_zip_code_prefix, geolocation_lat, geolocation_lng]}
+  - {name: category_translation, file: product_category_name_translation.csv, required_columns: [product_category_name, product_category_name_english]}
